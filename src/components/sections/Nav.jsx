@@ -11,7 +11,8 @@ const links = [
   { label: "Contact", href: "#contact" },
 ];
 
-function Nav({ switchTheme }) {
+// `base` is "" on the homepage (in-page anchors) and "/" on every other page.
+function Nav({ switchTheme, base = "" }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Tracked outside the state updater: StrictMode invokes updaters twice in
@@ -34,7 +35,7 @@ function Nav({ switchTheme }) {
       <div className="wrap flex items-center justify-between py-4">
         {/* Name + sub-label */}
         <a
-          href="#top"
+          href={base || "#top"}
           onClick={() => trackNavClick("logo", "#top", false)}
           className="flex flex-col leading-tight"
         >
@@ -52,7 +53,7 @@ function Nav({ switchTheme }) {
             {links.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={`${base}${link.href}`}
                 onClick={() => trackNavClick(link.label, link.href, false)}
                 className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted hover:text-clay transition-colors duration-300"
               >
@@ -62,7 +63,7 @@ function Nav({ switchTheme }) {
           </div>
 
           <a
-            href="#contact"
+            href={`${base}#contact`}
             onClick={() => trackBookCall("nav", "contact_section")}
             className="whitespace-nowrap rounded-full bg-clay px-3 sm:px-4 py-2.5 text-[12px] sm:text-[13px] font-semibold text-clayink hover:bg-clay-hover transition-colors duration-300"
           >
@@ -97,7 +98,7 @@ function Nav({ switchTheme }) {
           {links.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={`${base}${link.href}`}
               onClick={() => {
                 trackNavClick(link.label, link.href, true);
                 setIsMenuOpen(false);

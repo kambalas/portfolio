@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
-const { render, routes, user_info: info } = await import(
+const { render, routes, pageMeta, user_info: info } = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 
@@ -141,12 +141,8 @@ function homeHead() {
 
 function projectHead(project) {
   const url = `${SITE}/project/${project.slug}/`;
-  const description = project.description.length > 158
-    ? `${project.description.slice(0, 155).replace(/\s+\S*$/, '')}…`
-    : project.description;
   return {
-    title: `${project.title} | ${info.main.name}`,
-    description,
+    ...pageMeta(`/project/${project.slug}/`),
     canonical: url,
     image: absolute(project.image),
     type: 'article',
@@ -287,7 +283,7 @@ async function main() {
 
   // GitHub Pages serves this file with a real 404 status for unknown URLs.
   const notFoundHtml = template
-    .replace(seoBlock, `<title>Page not found | ${escapeHtml(info.main.name)}</title>\n  <meta name="robots" content="noindex" />`)
+    .replace(seoBlock, `<title>${escapeHtml(pageMeta('/404').title)}</title>\n  <meta name="robots" content="noindex" />`)
     .replace('<div id="root"></div>', () => `<div id="root">${render('/404')}</div>`);
   await writeFile(path.join(distDir, '404.html'), notFoundHtml);
 

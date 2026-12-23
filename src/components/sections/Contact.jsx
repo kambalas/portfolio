@@ -53,7 +53,7 @@ function Contact() {
               <MdEmail />
             </a>
             <a
-              href="https://calendly.com/motiejunasugnius/discovery-call"
+              href={user_info.contact.calendly}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackBookCall("contact")}

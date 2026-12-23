@@ -89,6 +89,12 @@ const info = {
       appStore: 'https://apps.apple.com/lt/app/bonder-find-create-events/id6816441636',
       image: 'projects/bonder.webp',
       slug: 'bonder',
+      metaTitle: "Bonder: how I built an events platform and iOS app",
+      metaDescription: "Case study: an events platform for Vilnius with a web app, a native iOS app and an LLM-assisted import pipeline. 12.7k visitors in the first three months.",
+      summary: "Web app, native iOS app and event import pipeline for Vilnius.",
+      imageAlt: "Bonder events listing for Vilnius with visitor and account numbers",
+      related: ["trimata", "chatbot-widget", "radio-network-console"],
+      linkLabel: "Visit bonder.lt",
       details:
         'Bonder is a product I built and shipped end to end as its full-stack engineer. People find what is on in Vilnius today, RSVP, see who else is going and buy tickets; organisers create events and invite friends. Behind it is a pipeline that scrapes and imports events from ticketing sites and venues, deduplicates them with an LLM, and publishes SEO landing pages for seasons, venues and dates. The native iOS app passed App Store review and launched on 29 October 2026. Numbers below are from PostHog and the production database, September to November 2026.',
       stats: [
@@ -129,6 +135,12 @@ const info = {
       link: 'https://www.trimata.lt/',
       image: 'projects/trimata.webp',
       slug: 'trimata',
+      metaTitle: "Trimata: 3D product configurators built with Three.js",
+      metaDescription: "Trimata is my 3D product studio. Three.js configurators for saunas, kitchens, doors, roofs and decks, with live dimensions, prices and a quote request.",
+      summary: "Three.js configurators for made-to-order products, embedded on the maker's own website.",
+      imageAlt: "Trimata kitchen configurator with dimensions drawn on the 3D model",
+      related: ["bonder", "chatbot-widget", "cocacola-lottery"],
+      linkLabel: "Visit trimata.lt",
       details:
         'Trimata turns a manufacturer’s product catalogue into a live 3D configurator that can be embedded on their own website with one line of code. Models are prepared in Blender and rendered in the browser with Three.js, with real dimensions drawn on the model, a price that updates as you pick options, and a summary the buyer sends as a quote request. Live demos include kitchens, saunas with hot tubs, Vision panel doors, a roofing estimator and a deck planner.',
       features: [
@@ -163,6 +175,11 @@ const info = {
       link: '',
       image: 'projects/widget.webp',
       slug: 'chatbot-widget',
+      metaTitle: "AI chatbot widget with RAG and human handoff | Case study",
+      metaDescription: "How I built a multi-tenant AI chatbot that answers from a company's own content, calls tools and hands the conversation to a person when it is not sure.",
+      summary: "Multi-tenant support chatbot that answers from company content and hands over to a person.",
+      imageAlt: "Embeddable AI chatbot widget answering a customer question",
+      related: ["whatsapp-chatbot", "bonder", "radio-network-console"],
       details:
         "A multi-tenant AI chatbot platform businesses embed on their site to handle support conversations and hand off to a human the moment the bot shouldn't be guessing. Under the hood it's a genuine tool-calling agent: on every message, the LLM can call real functions (search the knowledge base, check working hours, classify intent) through OpenAI's, Gemini's, or Anthropic's native function-calling, including its own escalate_to_operator tool to hand the conversation to a real person. A rule engine combining similarity of retrieved chunks with uncertainty-phrase detection in the model's own output decides when escalation should happen, so the bot only answers when the knowledge base actually supports the answer.",
       features: [
@@ -210,6 +227,11 @@ const info = {
       link: '',
       image: 'projects/radio.webp',
       slug: 'radio-network-console',
+      metaTitle: "TETRA radio network console with live GPS maps",
+      metaDescription: "Management console for TETRA and PMR radio networks and emergency services: live GPS positions, signal strength on Mapbox maps, devices, teams and SDS messages.",
+      summary: "Live GPS, signal maps and device administration for TETRA and PMR networks.",
+      imageAlt: "Radio network console with base station status and a signal coverage map",
+      related: ["chatbot-widget", "bonder", "trimata"],
       details:
         'A comprehensive fleet and network management console built for PMR/TETRA radio network operators and emergency services. Combines asset administration (radio units, base stations, teams, users) with real-time monitoring of GPS positions, signal strength, and device status across an entire radio network, all rendered on interactive maps. Built with a strict service layer architecture and Firebase authenticated API access, designed for NOC teams who need reliable, at-a-glance visibility into distributed hardware.',
       features: [
@@ -249,6 +271,12 @@ const info = {
       link: 'https://kambalas.github.io/cocacola-lottery/',
       image: 'projects/cocacola.webp',
       slug: 'cocacola-lottery',
+      metaTitle: "Coca-Cola prize draw web app in React and Firebase",
+      metaDescription: "A prize draw web app for a Coca-Cola campaign in Lithuania: receipt upload, entry validation, submission limits and an admin page with CSV export.",
+      summary: "Receipt upload, entry checks and an admin page for a prize draw.",
+      imageAlt: "Coca-Cola prize draw entry form next to the campaign prizes",
+      related: ["whatsapp-chatbot", "business-website", "bonder"],
+      linkLabel: "Open the campaign page",
       details:
         'Built for Coca-Cola Lithuania as a freelance engagement. The platform manages a full lottery lifecycle, from user registration and entry submission to randomized winner selection and announcement. Emphasis was placed on a smooth mobile-first UX, fast load times via Vite, and a clean admin workflow.',
       features: [
@@ -286,6 +314,11 @@ const info = {
       link: '',
       image: 'projects/chatbot.webp',
       slug: 'whatsapp-chatbot',
+      metaTitle: "WhatsApp AI sales chatbot with GPT-4o and n8n",
+      metaDescription: "A Spanish-speaking WhatsApp assistant for a logistics franchise in Argentina. It recognises new and returning customers, shows products and takes orders.",
+      summary: "Spanish-speaking WhatsApp sales assistant built with GPT-4o and n8n.",
+      imageAlt: "WhatsApp conversation with the AI sales assistant",
+      related: ["chatbot-widget", "bonder", "trimata"],
       details:
         'Cimi is an AI-powered sales assistant deployed on WhatsApp for CIMES, a logistics franchise in Argentina. It greets customers, identifies whether they are new or returning, presents relevant product options with pricing, and guides them through to purchase, all in natural Spanish conversation. Built with GPT-4o for intelligent dialogue and n8n for workflow automation, Cimi operates 24/7 with instant response times.',
       features: [
@@ -329,6 +362,12 @@ const info = {
       link: 'https://kambalas.github.io/test-actions/en/',
       image: 'projects/business-website.webp',
       slug: 'business-website',
+      metaTitle: "Bilingual business website built with Hugo",
+      metaDescription: "A static business website in English and Lithuanian, built with Hugo and Tailwind CSS, with dark mode and automatic deployment through GitHub Actions.",
+      summary: "Static English and Lithuanian company site with dark mode.",
+      imageAlt: "Homepage of the bilingual Hugo business website in dark mode",
+      related: ["cocacola-lottery", "bonder", "trimata"],
+      linkLabel: "Live demo",
       details:
         'A statically generated business website using Hugo, designed for a client requiring multilingual content (EN/LT) and blazing-fast page loads. The site is fully themeable with dark mode support and deployed via GitHub Actions for zero-downtime updates.',
       features: [
@@ -543,6 +582,7 @@ const info = {
 
   // ============ CONTACT ============
   contact: {
+    calendly: 'https://calendly.com/motiejunasugnius/discovery-call',
     title: "Let's Get in Touch",
     description:
       'Feel free to reach out to me via email at motiejunasugnius@gmail.com or connect with me on LinkedIn. Open to collaboration, software engineering opportunities, and innovative projects.',

@@ -1,8 +1,11 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
 import NotFound from './404';
+import PageLayout from '../components/PageLayout';
+import ProjectCards from '../components/ProjectCards';
+import BookCallBand from '../components/BookCallBand';
 import user_info from '../data/user_info.js';
-import { FiArrowLeft, FiExternalLink, FiGithub, FiSmartphone } from 'react-icons/fi';
+import { FiArrowLeft, FiCheck, FiExternalLink, FiGithub, FiSmartphone } from 'react-icons/fi';
 import { trackProjectLink, trackBackToProjects } from '../lib/analytics';
 import { useScrollDepth } from '../hooks/useScrollDepth';
 import { usePageEngagement } from '../hooks/usePageEngagement';
@@ -19,14 +22,61 @@ const IMAGE_DIMENSIONS = {
 };
 const DEFAULT_DIMENSIONS = { width: 1200, height: 676 };
 
+const sectionHeading = 'font-serif text-[24px] font-normal text-ink mb-4';
+const secondaryButton =
+  'inline-flex items-center gap-2 rounded-full border border-hairline px-6 py-3 text-ink ' +
+  'hover:border-clay hover:text-clay font-semibold text-sm transition-colors duration-200';
+
+function ProjectActions({ project }) {
+  const track = (kind, url) => () => trackProjectLink(kind, project.title, url, 'project_detail');
+  return (
+    <div className="mt-5 flex flex-wrap gap-3">
+      {project.link && (
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={track('demo', project.link)}
+          className="inline-flex items-center gap-2 rounded-full bg-clay hover:bg-clay-hover px-6 py-3 text-clayink font-semibold text-sm transition-colors duration-200"
+        >
+          <FiExternalLink aria-hidden="true" />
+          {project.linkLabel || 'Live demo'}
+        </a>
+      )}
+      {project.appStore && (
+        <a href={project.appStore} target="_blank" rel="noopener noreferrer" onClick={track('app_store', project.appStore)} className={secondaryButton}>
+          <FiSmartphone aria-hidden="true" />
+          iOS app on the App Store
+        </a>
+      )}
+      {project.github && (
+        <a href={project.github} target="_blank" rel="noopener noreferrer" onClick={track('github', project.github)} className={secondaryButton}>
+          <FiGithub aria-hidden="true" />
+          View on GitHub
+        </a>
+      )}
+    </div>
+  );
+}
+
+function ProjectStats({ stats }) {
+  return (
+    <dl className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {stats.map((stat) => (
+        <div key={stat.label} className="flex flex-col">
+          <dt className="order-2 mt-1.5 text-[13px] text-muted">{stat.label}</dt>
+          <dd className="font-serif text-[34px] leading-none text-clay">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function ProjectDetails() {
   const { slug } = useParams();
-  const navigate = useNavigate();
   const project = user_info.projects.find((p) => p.slug === slug);
 
   // Hooks must run before the not-found early return below.
-  // Note: on lg+ this page uses inner scroll containers rather than the
-  // window, so scroll depth here is a mobile/narrow-viewport signal.
   const maxScrollRef = useScrollDepth(slug);
   const currentSectionRef = useRef(`project:${slug}`);
   currentSectionRef.current = `project:${slug}`;
@@ -34,197 +84,101 @@ function ProjectDetails() {
   useInteractionQuality(currentSectionRef);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [slug]);
 
   if (!project) return <NotFound />;
 
-  const techList = project.technologies.split(',').map((t) => t.trim());
-  const features = project.features || [];
-  const useCases = project.useCases || [];
+  const technologies = project.technologies.split(',').map((t) => t.trim());
+  const image = IMAGE_DIMENSIONS[project.image] || DEFAULT_DIMENSIONS;
 
   return (
-    <div className="bg-paper text-ink min-h-screen lg:h-screen lg:overflow-hidden">
-      <div className="wrap lg:h-full flex flex-col">
+    <PageLayout>
+      <div className="wrap">
+        <a
+          href="/#projects"
+          onClick={trackBackToProjects}
+          className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-clay transition-colors duration-200"
+        >
+          <FiArrowLeft className="text-base" aria-hidden="true" />
+          All projects
+        </a>
 
-        {/* ── TOP BAR ── */}
-        <div className="pt-8 pb-2 shrink-0">
-          <button
-            onClick={() => {
-              trackBackToProjects();
-              navigate('/#projects');
-            }}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-clay transition-colors duration-200"
-          >
-            <FiArrowLeft className="text-base" />
-            Back to Projects
-          </button>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-10 lg:gap-14 pt-8 pb-14">
+          {/* The intro sits above the image on phones and beside it on desktop */}
+          <div>
+            <h1 className="font-serif text-[34px] sm:text-[44px] font-normal leading-tight text-ink">
+              {project.title}
+            </h1>
+            <p className="mt-5 text-[17px] leading-[1.7] text-muted">
+              {project.details || project.description}
+            </p>
+            {project.stats && <ProjectStats stats={project.stats} />}
+          </div>
 
-        {/* ── MAIN GRID ── */}
-        <div className="flex-1 flex lg:items-center lg:overflow-hidden py-6">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-8 lg:gap-12">
+          <div>
+            <img
+              src={`/${project.image}`}
+              alt={project.imageAlt}
+              width={image.width}
+              height={image.height}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-auto rounded-2xl border border-hairline"
+            />
+            <ProjectActions project={project} />
+          </div>
 
-            {/* ════ LEFT COLUMN ════ */}
-            <div className="flex flex-col lg:overflow-y-auto lg:pr-2 lg:max-h-[calc(100vh-8rem)]">
+          <section>
+            <h2 className={sectionHeading}>What I built</h2>
+            <ul className="space-y-3">
+              {project.features.map((feature) => (
+                <li key={feature} className="flex items-start gap-3 text-[15.5px] leading-[1.6] text-muted">
+                  <FiCheck className="flex-shrink-0 mt-1 text-clay" aria-hidden="true" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-              {/* Title */}
-              <div>
-                <h1 className="font-serif text-[34px] sm:text-[44px] font-normal leading-tight text-ink">
-                  {project.title}
-                </h1>
-                <p className="mt-4 text-[16px] leading-[1.7] text-muted">
-                  {project.details || project.description}
-                </p>
-              </div>
-
-              {/* Verified numbers */}
-              {project.stats && (
-                <dl className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  {project.stats.map((stat) => (
-                    <div key={stat.label}>
-                      <dt className="sr-only">{stat.label}</dt>
-                      <dd className="font-serif text-[34px] leading-none text-clay">{stat.value}</dd>
-                      <dd className="mt-1.5 text-[13px] text-muted">{stat.label}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-
-              {/* Technologies */}
-              <div className="mt-6">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint mb-3">
-                  Technologies
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {techList.map((tech, i) => (
-                    <span
-                      key={i}
-                      className="inline-flex items-center py-1.5 px-3 rounded-full text-xs font-semibold text-clay"
-                      style={{ background: "color-mix(in srgb, var(--clay) 12%, transparent)" }}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Features list */}
-              {features.length > 0 && (
-                <div className="mt-9">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint mb-3">
-                    Key Features
-                  </p>
-                  <ul className="space-y-2.5">
-                    {features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <svg
-                          className="flex-shrink-0 w-4 h-4 mt-0.5 text-clay"
-                          xmlns="http://www.w3.org/2000/svg"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        <span className="text-sm text-muted leading-relaxed">
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-
-            {/* ════ RIGHT COLUMN ════ */}
-            <div className="flex flex-col lg:overflow-y-auto lg:max-h-[calc(100vh-8rem)]">
-
-              {/* Image card */}
-              {project.image && (
-                <div className="rounded-2xl overflow-hidden border border-hairline shrink-0">
-                  <img
-                    src={`${import.meta.env.BASE_URL}${project.image}`}
-                    alt={project.title}
-                    width={(IMAGE_DIMENSIONS[project.image] || DEFAULT_DIMENSIONS).width}
-                    height={(IMAGE_DIMENSIONS[project.image] || DEFAULT_DIMENSIONS).height}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-              )}
-
-              {/* Action buttons */}
-              <div className="mt-4 flex flex-wrap gap-3">
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackProjectLink('demo', project.title, project.link, 'project_detail')}
-                    className="inline-flex items-center gap-2 rounded-full bg-clay hover:bg-clay-hover px-6 py-3 text-clayink font-semibold text-sm transition-colors duration-200"
+          <div className="flex flex-col gap-10">
+            <section>
+              <h2 className={sectionHeading}>What it is for</h2>
+              <dl className="space-y-4">
+                {project.useCases.map((useCase) => (
+                  <div key={useCase.title}>
+                    <dt className="text-[15.5px] font-bold text-ink">{useCase.title}</dt>
+                    <dd className="mt-0.5 text-[14.5px] leading-[1.6] text-muted">{useCase.description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+            <section>
+              <h2 className={sectionHeading}>Technologies</h2>
+              <ul className="flex flex-wrap gap-2">
+                {technologies.map((technology) => (
+                  <li
+                    key={technology}
+                    className="py-1.5 px-3 rounded-full text-xs font-semibold text-clay"
+                    style={{ background: 'color-mix(in srgb, var(--clay) 12%, transparent)' }}
                   >
-                    <FiExternalLink />
-                    {project.slug === 'bonder' || project.slug === 'trimata' ? 'Visit site' : 'Live Demo'}
-                  </a>
-                )}
-                {project.appStore && (
-                  <a
-                    href={project.appStore}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackProjectLink('app_store', project.title, project.appStore, 'project_detail')}
-                    className="inline-flex items-center gap-2 rounded-full border border-hairline px-6 py-3 text-ink hover:border-clay hover:text-clay font-semibold text-sm transition-colors duration-200"
-                  >
-                    <FiSmartphone />
-                    iOS app on the App Store
-                  </a>
-                )}
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackProjectLink('github', project.title, project.github, 'project_detail')}
-                    className="inline-flex items-center gap-2 rounded-full border border-hairline px-6 py-3 text-ink hover:border-clay hover:text-clay font-semibold text-sm transition-colors duration-200"
-                  >
-                    <FiGithub />
-                    View on GitHub
-                  </a>
-                )}
-              </div>
-
-              {/* Use Cases */}
-              {useCases.length > 0 && (
-                <div className="mt-8 rounded-2xl border border-hairline bg-surface p-6 flex flex-col gap-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-                    Use Cases
-                  </p>
-                  <ul className="flex flex-col gap-3.5">
-                    {useCases.map((uc, i) => (
-                      <li key={i} className="flex flex-col gap-0.5">
-                        <span className="text-sm font-bold text-ink">
-                          {uc.title}
-                        </span>
-                        <span className="text-[13px] text-muted leading-relaxed">
-                          {uc.description}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-
+                    {technology}
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
         </div>
+
+        <ProjectCards slugs={project.related} heading="Related projects" />
+        <BookCallBand
+          heading="Need something like this?"
+          text="Tell me what you are making. I will tell you how I would build it."
+          location={`project_${project.slug}`}
+        />
       </div>
-    </div>
+    </PageLayout>
   );
 }
 

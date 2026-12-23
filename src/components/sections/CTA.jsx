@@ -1,3 +1,4 @@
+import user_info from "../../data/user_info.js";
 import { trackBookCall } from "../../lib/analytics";
 
 // Centered call-to-action band that bridges the toolkit and the contact form.
@@ -11,7 +12,7 @@ function CTA() {
         Tell me what you&apos;re making. I&apos;ll tell you how I&apos;d ship it.
       </p>
       <a
-        href="https://calendly.com/motiejunasugnius/discovery-call"
+        href={user_info.contact.calendly}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackBookCall('cta_band')}
