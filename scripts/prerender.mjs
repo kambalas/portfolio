@@ -276,14 +276,20 @@ async function main() {
     if (!appHtml || appHtml.length < 500) throw new Error(`Prerender of ${route} produced almost no HTML`);
 
     const html = template
-      .replace(seoBlock, headHtml(head).trimStart())
-      .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+      .replace(seoBlock, () => headHtml(head).trimStart())
+      .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
 
     const outDir = path.join(distDir, route);
     await mkdir(outDir, { recursive: true });
     await writeFile(path.join(outDir, 'index.html'), html);
     process.stdout.write(`prerendered ${route} (${Math.round(html.length / 1024)} KB)\n`);
   }
+
+  // GitHub Pages serves this file with a real 404 status for unknown URLs.
+  const notFoundHtml = template
+    .replace(seoBlock, `<title>Page not found | ${escapeHtml(info.main.name)}</title>\n  <meta name="robots" content="noindex" />`)
+    .replace('<div id="root"></div>', () => `<div id="root">${render('/404')}</div>`);
+  await writeFile(path.join(distDir, '404.html'), notFoundHtml);
 
   await writeFile(path.join(distDir, 'sitemap.xml'), sitemapXml());
   await writeFile(path.join(distDir, 'robots.txt'), robotsTxt);

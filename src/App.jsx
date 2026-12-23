@@ -1,14 +1,12 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Homepage from './pages/Homepage';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import ProjectDetails from './pages/ProjectDetails';
+import NotFound from './pages/404';
+import { useEffect, useState } from 'react';
 import { AppContext } from './context.js';
 import { initAnalytics, setUserProperties, trackThemeToggle } from './lib/analytics';
 import { useWebVitals } from './hooks/useWebVitals';
 import RouteTracker from './components/RouteTracker';
-
-// Secondary routes load on demand so the homepage bundle stays small.
-const ProjectDetails = lazy(() => import('./pages/ProjectDetails'));
-const NotFound = lazy(() => import('./pages/404'));
 
 // Initialize GA4 + Clarity once, deferred to idle time so analytics never
 // competes with first paint / interactivity.
@@ -19,12 +17,6 @@ const scheduleIdle =
 scheduleIdle(() => initAnalytics());
 
 export { AppContext };
-
-// Theme-matching blank screen while a lazy route chunk loads (imperceptible
-// on fast connections, avoids a white flash on slow ones).
-function RouteFallback() {
-  return <div className="bg-paper min-h-screen" />;
-}
 
 function App() {
   const savedTheme = localStorage.getItem('theme');
@@ -62,13 +54,11 @@ function App() {
       <BrowserRouter>
         {/* Fires a GA4 page_view on every route change, including UTM params */}
         <RouteTracker />
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<Homepage />} />
-            <Route path="/project/:slug" element={<ProjectDetails />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <Routes>
+          <Route path="/" element={<Homepage />} />
+          <Route path="/project/:slug" element={<ProjectDetails />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </BrowserRouter>
     </AppContext.Provider>
   );

@@ -4,6 +4,7 @@ import { Routes, Route } from 'react-router-dom';
 import { AppContext } from './context.js';
 import Homepage from './pages/Homepage.jsx';
 import ProjectDetails from './pages/ProjectDetails.jsx';
+import NotFound from './pages/404.jsx';
 import user_info from './data/user_info.js';
 
 // Every URL that gets its own prerendered HTML file at build time.
@@ -24,6 +25,7 @@ export function render(url) {
         <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/project/:slug" element={<ProjectDetails />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </StaticRouter>
     </AppContext.Provider>

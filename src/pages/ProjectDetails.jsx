@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
+import NotFound from './404';
 import user_info from '../data/user_info.js';
 import { FiArrowLeft, FiExternalLink, FiGithub, FiSmartphone } from 'react-icons/fi';
 import { trackProjectLink, trackBackToProjects } from '../lib/analytics';
@@ -36,25 +37,7 @@ function ProjectDetails() {
     window.scrollTo(0, 0);
   }, [slug]);
 
-  // =========== NOT FOUND ===========
-  if (!project) {
-    return (
-      <div className="bg-paper text-ink min-h-screen">
-        <div className="flex flex-col items-center justify-center min-h-screen px-6 text-center">
-          <h1 className="font-serif text-4xl font-normal text-ink">Project not found</h1>
-          <p className="mt-4 text-muted">
-            The project you&apos;re looking for doesn&apos;t exist.
-          </p>
-          <button
-            onClick={() => navigate('/')}
-            className="mt-8 rounded-full bg-clay hover:bg-clay-hover px-6 py-3 text-clayink font-semibold transition-colors duration-200"
-          >
-            Back to Homepage
-          </button>
-        </div>
-      </div>
-    );
-  }
+  if (!project) return <NotFound />;
 
   const techList = project.technologies.split(',').map((t) => t.trim());
   const features = project.features || [];
