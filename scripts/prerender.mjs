@@ -112,6 +112,7 @@ function homeHead() {
     canonical: `${SITE}/`,
     image: absolute('cover.png'),
     type: 'profile',
+    preloadImage: `/${main.photo}`,
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -149,6 +150,7 @@ function projectHead(project) {
     canonical: url,
     image: absolute(project.image),
     type: 'article',
+    preloadImage: `/${project.image}`,
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -179,6 +181,10 @@ function projectHead(project) {
 function headHtml(head) {
   const { socials, main } = info;
   return [
+    // The largest image of this page: fetched alongside the CSS and JS.
+    ...(head.preloadImage
+      ? [`<link rel="preload" as="image" href="${head.preloadImage}" fetchpriority="high" />`]
+      : []),
     `<title>${escapeHtml(head.title)}</title>`,
     `<meta name="description" content="${escapeHtml(head.description)}" />`,
     `<link rel="canonical" href="${head.canonical}" />`,

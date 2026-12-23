@@ -7,15 +7,10 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Fonts — only the weights actually used on the site -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
-
-  <!-- Hero photo is the LCP element — fetch it alongside the CSS/JS -->
-  <link rel="preload" as="image" href="/photo.webp" fetchpriority="high">
+  <!-- Self-hosted fonts (src/fonts.css): no third-party request before first
+       paint. Only the two faces the first screen needs are preloaded. -->
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/hanken-grotesk.woff2" crossorigin>
 
   <!--seo:start-->
   <title>Ugnius Motiejunas | Full-Stack AI Engineer, Vilnius</title>

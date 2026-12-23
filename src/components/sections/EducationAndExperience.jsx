@@ -9,7 +9,11 @@ function TimelineEntry({ duration, logo, title, subtitle, descriptions, url }) {
       <div className="flex items-center gap-3 mb-2.5">
         <img
           src={`${import.meta.env.BASE_URL}${logo}`}
-          alt={title}
+          alt=""
+          width="36"
+          height="36"
+          loading="lazy"
+          decoding="async"
           className="w-9 h-9 rounded-lg object-contain bg-white p-[3px]"
         />
         <div className="leading-tight">
