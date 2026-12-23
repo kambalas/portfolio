@@ -4,7 +4,7 @@ const info = {
     name: 'Ugnius Motiejunas',
     nameNative: 'Ugnius Motiejūnas',
     description:
-      'Full-Stack AI Engineer. I deliver production-grade systems and products end to end: from banking microservices at Danske Bank to Bonder, an events platform and iOS app with 12.7k visitors, and Trimata, interactive 3D product configurators for manufacturers.',
+      'Freelance engineer for AI chatbots, 3D product configurators and complete web and iOS apps, from the first sketch to release. Before that: banking microservices at Danske Bank. Recent work: Trimata, 3D configurators for manufacturers, and Bonder, an events platform and iOS app with 12.7k visitors in its first three months.',
     role: 'Full-Stack AI Engineer',
     shortRole: 'AI Engineer',
     location: 'Vilnius, Lithuania',
@@ -13,7 +13,7 @@ const info = {
     // Plain, factual third-person bio. Search engines and AI assistants quote
     // this kind of text verbatim, so keep every claim true and specific.
     bio: [
-      'Ugnius Motiejunas (Ugnius Motiejūnas) is a full-stack AI engineer from Vilnius, Lithuania. He builds Trimata (trimata.lt), interactive 3D product configurators and 3D visualisations for manufacturers and online shops.',
+      'Ugnius Motiejunas (Ugnius Motiejūnas) is a freelance full-stack AI engineer from Vilnius, Lithuania. He builds AI chatbots, web and iOS apps, and Trimata (trimata.lt), interactive 3D product configurators and 3D visualisations for manufacturers and online shops.',
       'He built Bonder (bonder.lt), an events discovery platform for Vilnius with a native iOS app on the App Store, which reached 12.7k unique visitors and 200+ registered accounts within its first three months.',
       'Earlier he worked as a software engineer at Danske Bank (C#/.NET microservices, Kafka, Kubernetes) and Nordics Software (Go, React), and interned at Swedbank and Ruptela. In 2026 he spent two months at Network School and three months as a Builder at Lost Astronaut, a venture builder. He holds a BSc in Software Engineering from Vilnius University.',
     ],
@@ -22,9 +22,9 @@ const info = {
   // ============ SITE / SEO ============
   site: {
     url: 'https://udevelops.com',
-    title: 'Ugnius Motiejunas | Full-Stack AI Engineer, Vilnius',
+    title: 'Ugnius Motiejunas | Freelance Full-Stack AI & 3D Engineer',
     description:
-      'Ugnius Motiejunas is a full-stack AI engineer from Vilnius. Builds Trimata 3D product configurators and built Bonder, an events platform and iOS app. Ex-Danske Bank, Network School, Lost Astronaut.',
+      'Freelance full-stack engineer in Vilnius: AI chatbots, Three.js 3D product configurators, web and iOS apps. Ex-Danske Bank. See the projects and book a call.',
     knowsAbout: [
       'Full-stack development',
       'AI agents and LLM applications',

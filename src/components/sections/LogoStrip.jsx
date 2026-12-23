@@ -76,6 +76,7 @@ function LogoStrip() {
             return (
               <div
                 key={index}
+                aria-hidden={index >= brands.length ? true : undefined}
                 className="flex items-center gap-2.5 flex-shrink-0 px-4 py-2.5 rounded-full
                   bg-surface border border-hairline
                   text-muted hover:text-clay

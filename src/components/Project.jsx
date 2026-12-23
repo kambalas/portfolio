@@ -6,7 +6,7 @@ import { useHoverIntent } from '../hooks/useHoverIntent';
 
 // Editorial two-column row. Image and text swap sides on alternating rows
 // (controlled by `reverse`). Data is unchanged from user_info.
-function Project({ title, description, technologies, link, github, image, slug, index, reverse }) {
+function Project({ linkLabel, title, description, technologies, link, github, image, imageAlt, slug, index, reverse }) {
   const handleDetailsClick = () => trackProjectClick(title, slug);
   const number = String(index + 1).padStart(2, '0');
 
@@ -41,7 +41,7 @@ function Project({ title, description, technologies, link, github, image, slug, 
               src={`${import.meta.env.BASE_URL}${image}`}
               srcSet={srcSet}
               sizes="(min-width: 768px) 540px, calc(100vw - 48px)"
-              alt={title}
+              alt={imageAlt}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -57,10 +57,12 @@ function Project({ title, description, technologies, link, github, image, slug, 
             <Link
               to={`/project/${slug}/`}
               onClick={handleDetailsClick}
+              tabIndex={-1}
+              aria-hidden="true"
               className="px-5 py-2.5 rounded-full bg-[#fff1e6] text-[#2a241f] text-sm font-semibold
                 hover:bg-[#ddbea9] hover:text-[#2a241f] transition-colors duration-200 flex items-center gap-2"
             >
-              View Details <FiArrowRight />
+              View details <FiArrowRight />
             </Link>
           </div>
         </div>
@@ -71,7 +73,13 @@ function Project({ title, description, technologies, link, github, image, slug, 
         <span className="font-mono text-[11px] text-clay">{number} · Selected work</span>
 
         <h3 className="mt-2.5 font-serif text-[26px] sm:text-[29px] font-medium text-ink leading-snug">
-          {title}
+          <Link
+            to={`/project/${slug}/`}
+            onClick={handleDetailsClick}
+            className="hover:text-clay transition-colors duration-200"
+          >
+            {title}
+          </Link>
         </h3>
 
         <p className="mt-3 text-[16px] leading-[1.6] text-muted">
@@ -83,7 +91,7 @@ function Project({ title, description, technologies, link, github, image, slug, 
         </p>
 
         {/* Links */}
-        <div className="flex items-center gap-5 mt-5">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
           {link && (
             <a
               href={link}
@@ -93,7 +101,7 @@ function Project({ title, description, technologies, link, github, image, slug, 
               className="flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-clay transition-colors duration-200"
             >
               <FiExternalLink className="text-base" />
-              Demo
+              {linkLabel || 'Live demo'}
             </a>
           )}
           {github && (
@@ -113,7 +121,7 @@ function Project({ title, description, technologies, link, github, image, slug, 
             onClick={handleDetailsClick}
             className="flex items-center gap-1.5 text-sm font-semibold text-clay hover:gap-2.5 transition-all duration-200"
           >
-            Details <FiArrowRight />
+            How it was built <span className="sr-only">: {title}</span> <FiArrowRight />
           </Link>
         </div>
       </div>

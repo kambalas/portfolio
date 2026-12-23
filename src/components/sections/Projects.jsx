@@ -25,6 +25,8 @@ function Projects() {
             github={project.github}
             link={project.link}
             image={project.image}
+            imageAlt={project.imageAlt}
+            linkLabel={project.linkLabel}
             slug={project.slug}
           />
         ))}

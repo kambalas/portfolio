@@ -52,7 +52,7 @@ function EducationAndExperience() {
       <div className="wrap py-16">
         <span className="eyebrow">04 · Background</span>
         <h2 className="mt-3.5 mb-8 font-serif text-[30px] sm:text-[34px] font-normal text-ink">
-          Education &amp; experience.
+          About {user_info.main.name}.
         </h2>
 
         {/* Factual bio: the paragraph search engines and AI assistants quote */}

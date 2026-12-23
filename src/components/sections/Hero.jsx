@@ -26,7 +26,7 @@ function Hero() {
           <h1 className="font-serif text-[40px] sm:text-[46px] lg:text-[50px] font-normal leading-[1.08] text-[#fff1e6]">
             <span className="block font-mono text-[13px] uppercase tracking-[0.14em] text-[#ddbea9] mb-4">
               {user_info.main.name} · {user_info.main.location}
-            </span>
+            </span>{" "}
             {user_info.main.role}
           </h1>
 
