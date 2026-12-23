@@ -281,7 +281,7 @@ const info = {
       description:
         'A prize draw web app for a Coca-Cola campaign in Lithuania. Buyers register a purchase receipt with a photo; the campaign team reviews entries on a private admin page and exports them.',
       technologies: 'React, TypeScript, Vite, Firebase Auth, Firestore, Firebase Storage, GitHub Actions',
-      github: 'https://github.com/kambalas/cocacola-lottery',
+      github: '', // the repository is private
       link: 'https://kambalas.github.io/cocacola-lottery/',
       image: 'projects/cocacola.webp',
       slug: 'cocacola-lottery',
