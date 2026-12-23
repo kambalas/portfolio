@@ -7,6 +7,10 @@ const info = {
       'Freelance engineer for AI chatbots, 3D product configurators and complete web and iOS apps, from the first sketch to release. Before that: banking microservices at Danske Bank. Recent work: Trimata, 3D configurators for manufacturers, and Bonder, an events platform and iOS app with 12.7k visitors in its first three months.',
     role: 'Full-Stack AI Engineer',
     shortRole: 'AI Engineer',
+    // A painter and a ballroom dancer share this name; search engines and AI
+    // assistants mix them up unless the site says who is who.
+    disambiguation:
+      'This is the site of Ugnius Motiejunas the software engineer, not the Lithuanian painter or the ballroom dancer of the same name.',
     location: 'Vilnius, Lithuania',
     photo: 'photo.webp',
     email: 'motiejunasugnius@gmail.com',
@@ -22,6 +26,9 @@ const info = {
   // ============ SITE / SEO ============
   site: {
     url: 'https://udevelops.com',
+    // Date the homepage content last changed. Update it with the content, so
+    // the sitemap and structured data never claim a change that did not happen.
+    updated: '2026-12-23',
     title: 'Ugnius Motiejunas | Freelance Full-Stack AI & 3D Engineer',
     description:
       'Freelance full-stack engineer in Vilnius: AI chatbots, Three.js 3D product configurators, web and iOS apps. Ex-Danske Bank. See the projects and book a call.',
@@ -48,6 +55,7 @@ const info = {
     facebook: '',
     upwork: 'https://www.upwork.com/freelancers/~0185a75fd0cba7d271?mp_source=share',
     trimata: 'https://www.trimata.lt/',
+    trimataEnglish: 'https://trimata.dev/en/',
     bonder: 'https://bonder.lt/',
     appStore: 'https://apps.apple.com/lt/app/bonder-find-create-events/id6816441636',
   },
@@ -89,6 +97,7 @@ const info = {
       appStore: 'https://apps.apple.com/lt/app/bonder-find-create-events/id6816441636',
       image: 'projects/bonder.webp',
       slug: 'bonder',
+      updated: '2026-12-23',
       metaTitle: "Bonder: how I built an events platform and iOS app",
       metaDescription: "Case study: an events platform for Vilnius with a web app, a native iOS app and an LLM-assisted import pipeline. 12.7k visitors in the first three months.",
       summary: "Web app, native iOS app and event import pipeline for Vilnius.",
@@ -136,6 +145,7 @@ const info = {
       image: 'projects/trimata.webp',
       slug: 'trimata',
       service: 'freelance-threejs-developer',
+      updated: '2026-12-23',
       metaTitle: "Trimata: 3D product configurators built with Three.js",
       metaDescription: "Trimata is my 3D product studio. Three.js configurators for saunas, kitchens, doors, roofs and decks, with live dimensions, prices and a quote request.",
       summary: "Three.js configurators for made-to-order products, embedded on the maker's own website.",
@@ -177,6 +187,7 @@ const info = {
       image: 'projects/widget.webp',
       slug: 'chatbot-widget',
       service: 'freelance-ai-chatbot-developer',
+      updated: '2026-12-23',
       metaTitle: "AI chatbot widget with RAG and human handoff | Case study",
       metaDescription: "How I built a multi-tenant AI chatbot that answers from a company's own content, calls tools and hands the conversation to a person when it is not sure.",
       summary: "Multi-tenant support chatbot that answers from company content and hands over to a person.",
@@ -229,6 +240,7 @@ const info = {
       link: '',
       image: 'projects/radio.webp',
       slug: 'radio-network-console',
+      updated: '2026-12-23',
       metaTitle: "TETRA radio network console with live GPS maps",
       metaDescription: "Management console for TETRA and PMR radio networks and emergency services: live GPS positions, signal strength on Mapbox maps, devices, teams and SDS messages.",
       summary: "Live GPS, signal maps and device administration for TETRA and PMR networks.",
@@ -273,6 +285,7 @@ const info = {
       link: 'https://kambalas.github.io/cocacola-lottery/',
       image: 'projects/cocacola.webp',
       slug: 'cocacola-lottery',
+      updated: '2026-12-23',
       metaTitle: "Coca-Cola prize draw web app in React and Firebase",
       metaDescription: "A prize draw web app for a Coca-Cola campaign in Lithuania: receipt upload, entry validation, submission limits and an admin page with CSV export.",
       summary: "Receipt upload, entry checks and an admin page for a prize draw.",
@@ -315,6 +328,7 @@ const info = {
       image: 'projects/chatbot.webp',
       slug: 'whatsapp-chatbot',
       service: 'freelance-ai-chatbot-developer',
+      updated: '2026-12-23',
       metaTitle: "WhatsApp AI sales chatbot with GPT-4o and n8n",
       metaDescription: "A Spanish-speaking WhatsApp assistant for a logistics franchise in Argentina. It recognises new and returning customers, shows products and takes orders.",
       summary: "Spanish-speaking WhatsApp sales assistant built with GPT-4o and n8n.",
@@ -355,6 +369,7 @@ const info = {
       link: 'https://kambalas.github.io/test-actions/en/',
       image: 'projects/business-website.webp',
       slug: 'business-website',
+      updated: '2026-12-23',
       metaTitle: "Bilingual business website built with Hugo",
       metaDescription: "A static business website in English and Lithuanian, built with Hugo and Tailwind CSS, with dark mode and automatic deployment through GitHub Actions.",
       summary: "Static English and Lithuanian company site with dark mode.",

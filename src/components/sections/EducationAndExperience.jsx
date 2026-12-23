@@ -60,6 +60,7 @@ function EducationAndExperience() {
           {user_info.main.bio.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
+          <p className="text-[14.5px]">{user_info.main.disambiguation}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-[0.82fr_1.18fr] gap-12 md:gap-14">

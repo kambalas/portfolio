@@ -13,10 +13,10 @@ function Footer() {
         </span>
         <div className="flex flex-wrap gap-6">
           <a
-            href={user_info.socials.trimata}
+            href={user_info.socials.trimataEnglish}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackOutbound(user_info.socials.trimata, 'Trimata', 'footer')}
+            onClick={() => trackOutbound(user_info.socials.trimataEnglish, 'Trimata', 'footer')}
             className={linkClass}
           >
             Trimata

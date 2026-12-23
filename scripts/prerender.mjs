@@ -16,7 +16,6 @@ const { render, routes, pageMeta, services, user_info: info } = await import(
 );
 
 const SITE = info.site.url;
-const TODAY = new Date().toISOString().slice(0, 10);
 const PERSON_ID = `${SITE}/#person`;
 const ORG_IDS = {
   Trimata: 'https://www.trimata.lt/#organization',
@@ -59,12 +58,13 @@ function personNode() {
     image: absolute(main.photo),
     jobTitle: main.role,
     description: main.bio[0],
+    disambiguatingDescription: main.disambiguation,
     email: `mailto:${main.email}`,
     nationality: { '@type': 'Country', name: 'Lithuania' },
     homeLocation: { '@type': 'Place', name: main.location },
     knowsAbout: site.knowsAbout,
     alumniOf: education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
-    worksFor: [{ '@id': ORG_IDS.Trimata }],
+    worksFor: [{ '@type': 'Organization', '@id': ORG_IDS.Trimata, name: 'Trimata', url: socials.trimata }],
     memberOf,
     sameAs: [socials.github, socials.linkedin, socials.upwork.split('?')[0]].filter(Boolean),
   };
@@ -78,6 +78,7 @@ function organizationNodes() {
       name: 'Trimata',
       legalName: 'Trimata, MB',
       url: info.socials.trimata,
+      sameAs: [info.socials.trimataEnglish],
       description:
         'Interactive 3D product configurators, 3D product views with AR and 3D visualisation for manufacturers and e-shops.',
       foundingDate: '2026-11-06',
@@ -121,7 +122,7 @@ function homeHead() {
           '@id': `${SITE}/#profilepage`,
           url: `${SITE}/`,
           name: site.title,
-          dateModified: TODAY,
+          dateModified: site.updated,
           mainEntity: { '@id': PERSON_ID },
         },
         {
@@ -167,6 +168,7 @@ function projectHead(project) {
           url,
           description: project.details || project.description,
           image: absolute(project.image),
+          dateModified: project.updated,
           keywords: project.technologies,
           author: { '@id': PERSON_ID },
           ...(project.link ? { sameAs: project.link } : {}),
@@ -251,13 +253,15 @@ function llmsTxt() {
     '',
     `> ${main.bio[0]}`,
     '',
-    ...main.bio.slice(1),
+    main.bio.slice(1).join('\n\n'),
     '',
     '## Key facts',
     `- Name: ${main.name} (${main.nameNative})`,
-    `- Role: ${main.role}`,
+    `- Role: ${main.role}, available for freelance work`,
+    `- Note: ${main.disambiguation}`,
     `- Location: ${main.location}`,
-    `- Trimata, 3D product configurators: ${socials.trimata}`,
+    `- Trimata, 3D product configurators: ${socials.trimata} (English: ${socials.trimataEnglish})`,
+    `- Book a call: ${info.contact.calendly}`,
     `- Built Bonder as full-stack engineer (Aug-Oct 2026): ${socials.bonder} (iOS app: ${socials.appStore})`,
     `- Contact: ${main.email}`,
     '',
@@ -285,11 +289,16 @@ function llmsTxt() {
   return lines.join('\n');
 }
 
+function lastModified(route) {
+  const slug = route.split('/')[2];
+  const page = [...info.projects, ...services].find((p) => p.slug === slug);
+  return (page || info.site).updated;
+}
+
 function sitemapXml() {
   const urls = routes.map((route) => {
     const loc = `${SITE}${route}`;
-    const priority = route === '/' ? '1.0' : '0.8';
-    return `  <url><loc>${loc}</loc><lastmod>${TODAY}</lastmod><priority>${priority}</priority></url>`;
+    return `  <url><loc>${loc}</loc><lastmod>${lastModified(route)}</lastmod></url>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
