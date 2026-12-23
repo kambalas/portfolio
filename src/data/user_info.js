@@ -132,7 +132,7 @@ const info = {
         'Trimata (trimata.lt) is my 3D product studio, started in November 2026. I build browser-based 3D configurators for makers of saunas, kitchens, doors, roofing and decks: buyers choose size, colours and add-ons, see the price, and send a precise specification.',
       technologies: 'Three.js, WebGL, Blender, Next.js, TypeScript, PostHog, Railway',
       github: '',
-      link: 'https://www.trimata.lt/',
+      link: 'https://trimata.dev/en/',
       image: 'projects/trimata.webp',
       slug: 'trimata',
       metaTitle: "Trimata: 3D product configurators built with Three.js",
@@ -140,9 +140,9 @@ const info = {
       summary: "Three.js configurators for made-to-order products, embedded on the maker's own website.",
       imageAlt: "Trimata kitchen configurator with dimensions drawn on the 3D model",
       related: ["bonder", "chatbot-widget", "cocacola-lottery"],
-      linkLabel: "Visit trimata.lt",
+      linkLabel: "Visit trimata.dev",
       details:
-        'Trimata turns a manufacturer’s product catalogue into a live 3D configurator that can be embedded on their own website with one line of code. Models are prepared in Blender and rendered in the browser with Three.js, with real dimensions drawn on the model, a price that updates as you pick options, and a summary the buyer sends as a quote request. Live demos include kitchens, saunas with hot tubs, Vision panel doors, a roofing estimator and a deck planner.',
+        'Trimata turns a manufacturer’s product catalogue into a live 3D configurator that can be embedded on their own website with one line of code. Models are prepared in Blender and rendered in the browser with Three.js, with real dimensions drawn on the model, a price that updates as you pick options, and a summary the buyer sends as a quote request. Working demos on trimata.dev include kitchens, saunas, doors, windows, garage doors, fences, pergolas and a deck calculator.',
       features: [
         'Three.js configurators with real-time materials, dimensions drawn on the model and live pricing',
         'One-line embed for partner websites, plus direct demo links that load 3D only on click to keep pages fast',
@@ -153,7 +153,7 @@ const info = {
       useCases: [
         {
           title: 'Manufacturers',
-          description: 'Sauna, door, kitchen and roofing makers get fewer back-and-forth emails and exact specifications.',
+          description: 'Makers of saunas, doors, kitchens and roofing receive a request with the size, options and price already chosen.',
         },
         {
           title: 'E-shops',
@@ -191,7 +191,7 @@ const info = {
         'Hard multi-tenant isolation: every Firestore path and security rule is scoped by the auth token, not just by convention',
         "Incremental crawling, so unchanged pages don't get re-embedded on every scheduled crawl",
         'Model-agnostic per tenant: swap between OpenAI, Gemini, and Anthropic',
-        'Widget runs in Shadow DOM with idle-time lazy loading, so it never slows down the host page',
+        'Widget runs in Shadow DOM with idle-time lazy loading, so it does not hold up the host page while it loads',
       ],
       useCases: [
         {
@@ -207,12 +207,12 @@ const info = {
         {
           title: 'Agency / White-Label Deployment',
           description:
-            'Tenant isolation at the security-rule level, so one platform can run dozens of independent client chatbots with no data leakage.',
+            'Tenant isolation at the security-rule level, so one platform can run separate chatbots for many clients.',
         },
         {
           title: 'After-Hours Coverage',
           description:
-            'Outside working hours the bot still answers from the knowledge base and falls back to email capture, fully implemented end to end, not a stub.',
+            'Outside working hours the bot still answers from the knowledge base and falls back to asking for an email address.',
         },
       ],
     },
@@ -263,10 +263,10 @@ const info = {
       ],
     },
     {
-      title: 'Coca-Cola Lottery Web App',
+      title: 'Coca-Cola Prize Draw Web App',
       description:
-        'A lottery web application built for official Coca-Cola Lithuania client. Developed with React, TypeScript, and Vite, featuring a fast, responsive interface and secure functionality for managing lottery entries.',
-      technologies: 'React, TypeScript, Vite, HTML, CSS',
+        'A prize draw web app for a Coca-Cola campaign in Lithuania. Buyers register a purchase receipt with a photo; the campaign team reviews entries on a private admin page and exports them.',
+      technologies: 'React, TypeScript, Vite, Firebase Auth, Firestore, Firebase Storage, GitHub Actions',
       github: 'https://github.com/kambalas/cocacola-lottery',
       link: 'https://kambalas.github.io/cocacola-lottery/',
       image: 'projects/cocacola.webp',
@@ -278,37 +278,35 @@ const info = {
       related: ["whatsapp-chatbot", "business-website", "bonder"],
       linkLabel: "Open the campaign page",
       details:
-        'Built for Coca-Cola Lithuania as a freelance engagement. The platform manages a full lottery lifecycle, from user registration and entry submission to randomized winner selection and announcement. Emphasis was placed on a smooth mobile-first UX, fast load times via Vite, and a clean admin workflow.',
+        'I built this prize draw app as a freelance project for a Coca-Cola campaign in Lithuania. A buyer fills in a short form in Lithuanian, adds the receipt number and a photo of the receipt, and accepts the rules. Entries are stored in Firestore and receipt photos in Firebase Storage, with access rules that let people add an entry but never read or change anyone else’s. The campaign has ended, so the live page now shows that registration is closed.',
       features: [
-        'Secure lottery entry submission with validation',
-        'Randomized winner selection algorithm',
-        'Responsive mobile-first interface',
-        'Fast builds and HMR with Vite',
-        'Production deployment on GitHub Pages',
+        "Entry form with checks on every field and clear error messages in Lithuanian",
+        "Receipt photo upload, limited to PNG and JPG files up to 10 MB",
+        "Database rules that limit how many entries one phone number can send and how quickly",
+        "Private admin page with a list of entries, receipt photos and CSV export",
+        "Rules, instructions and winners sections for the campaign page",
+        "Automatic build and deployment with GitHub Actions",
       ],
       useCases: [
         {
-          title: 'Promotional Campaigns',
-          description:
-            'Run compliant giveaway mechanics that drive purchase frequency and brand engagement without heavy agency fees.',
+          title: "Buyers",
+          description: "Register a receipt from a phone in one short form.",
         },
         {
-          title: 'Retail Activation',
-          description:
-            'Gamify in-store promotions to increase basket size and collect first-party customer data at low cost.',
+          title: "Campaign team",
+          description: "Check entries and receipt photos in one place and export the list.",
         },
         {
-          title: 'Email & Social Growth',
-          description:
-            'Incentivise sign-ups and shares through prize draws, growing owned audiences at a fraction of paid-ad costs.',
+          title: "Similar campaigns",
+          description: "The same build fits any prize draw where a purchase has to be proved with a receipt.",
         },
       ],
     },
 
     {
-      title: 'AI Sales chatbot',
+      title: 'WhatsApp AI Sales Chatbot',
       description:
-        'An intelligent WhatsApp sales assistant built for CIMES, an Argentinian logistics franchise. Cimi attends customers, offers products, and closes sales automatically, 24/7. Powered by GPT-4o and orchestrated with n8n for instant, human-like responses.',
+        'An intelligent WhatsApp sales assistant built for CIMES, an Argentinian logistics franchise. Cimi greets customers, offers products and takes them through the order at any hour. It runs on GPT-4o, with n8n handling the workflow.',
       technologies: 'n8n, GPT, WhatsApp Business API, OpenAI',
       github: '',
       link: '',
@@ -320,44 +318,36 @@ const info = {
       imageAlt: "WhatsApp conversation with the AI sales assistant",
       related: ["chatbot-widget", "bonder", "trimata"],
       details:
-        'Cimi is an AI-powered sales assistant deployed on WhatsApp for CIMES, a logistics franchise in Argentina. It greets customers, identifies whether they are new or returning, presents relevant product options with pricing, and guides them through to purchase, all in natural Spanish conversation. Built with GPT-4o for intelligent dialogue and n8n for workflow automation, Cimi operates 24/7 with instant response times.',
+        'Cimi is an AI-powered sales assistant deployed on WhatsApp for CIMES, a logistics franchise in Argentina. It greets customers, identifies whether they are new or returning, presents relevant product options with pricing, and guides them through to purchase, all in Spanish. GPT-4o handles the conversation and n8n runs the workflow behind it, including order processing and CRM updates.',
       features: [
-        'Automated sales conversations via WhatsApp',
-        'GPT-4o powered natural language understanding in Spanish',
-        'New vs. returning customer detection and tailored flows',
-        'Product catalog presentation with live pricing',
-        'Instant 24/7 response with no human intervention needed',
-        'n8n workflow automation for order processing and CRM updates',
+        "Sales conversations in Spanish inside WhatsApp, where the customers already write",
+        "GPT-4o for understanding free-text messages",
+        "Separate flows for new and returning customers",
+        "Product options shown with prices during the conversation",
+        "Answers at any hour of the day",
+        "n8n workflows for order processing and CRM updates",
       ],
       useCases: [
         {
-          title: 'Automated Sales',
-          description:
-            'Close deals around the clock without sales staff. Cimi handles the full conversation from greeting to order confirmation.',
+          title: "First contact",
+          description: "Greets the customer, asks for a name and finds out whether they have bought before.",
         },
         {
-          title: '24/7 Customer Engagement',
-          description:
-            'Never miss a lead. Customers get instant responses at any hour, increasing conversion rates and customer satisfaction.',
+          title: "Sales",
+          description: "Shows the options with prices and guides the customer to an order.",
         },
         {
-          title: 'Franchise Scaling',
-          description:
-            'Deploy the same sales bot across multiple franchise locations, maintaining consistent service quality without additional headcount.',
-        },
-        {
-          title: 'Lead Qualification',
-          description:
-            'Automatically identify new customers, collect their information, and route high-value prospects to human sales reps.',
+          title: "Franchises",
+          description: "One assistant can serve several locations with the same product information.",
         },
       ],
     },
 
     {
-      title: 'Business Website',
+      title: 'Bilingual Business Website',
       description:
-        'A modern business website built with Hugo for a client. Features dark mode, multilingual support, and lightning-fast performance. Currently used as a demo but ready for real-world deployment.',
-      technologies: 'Hugo, HTML, CSS, JavaScript',
+        'A static business website in English and Lithuanian, built with Hugo and Tailwind CSS. It has a dark mode and deploys itself on every change. The public version is a demo.',
+      technologies: 'Hugo, Tailwind CSS, JavaScript, GitHub Actions',
       github: 'https://github.com/kambalas/test-actions',
       link: 'https://kambalas.github.io/test-actions/en/',
       image: 'projects/business-website.webp',
@@ -369,29 +359,23 @@ const info = {
       related: ["cocacola-lottery", "bonder", "trimata"],
       linkLabel: "Live demo",
       details:
-        'A statically generated business website using Hugo, designed for a client requiring multilingual content (EN/LT) and blazing-fast page loads. The site is fully themeable with dark mode support and deployed via GitHub Actions for zero-downtime updates.',
+        'A company website for a software business, generated as static files with Hugo from a Tailwind CSS starter. Every page exists in English and Lithuanian, with its own address and language tags for search engines. The content lives in plain Markdown files, so a text change is a small edit that GitHub Actions builds and publishes. The public version is a demo.',
       features: [
-        'Multilingual support (English and Lithuanian)',
-        'Dark mode toggle with system preference detection',
-        'Static generation for sub-second page loads',
-        'Automated CI/CD deployment via GitHub Actions',
-        'SEO-optimized meta tags and Open Graph',
+        "English and Lithuanian versions of every page, linked with hreflang tags",
+        "Dark mode switch",
+        "Home, about, projects, contact and privacy pages",
+        "Content in Markdown files, separate from the design",
+        "Page descriptions and Open Graph tags for search results and link previews",
+        "Automatic build and deployment with GitHub Actions",
       ],
       useCases: [
         {
-          title: 'SMB Online Presence',
-          description:
-            'Give small businesses a professional, fast-loading site without ongoing hosting costs of dynamic platforms.',
+          title: "Small companies",
+          description: "A clear company site that needs no server or database to run.",
         },
         {
-          title: 'International Expansion',
-          description:
-            'Launch localised landing pages in new markets quickly, validating demand before heavy investment.',
-        },
-        {
-          title: 'Content Marketing',
-          description:
-            'Static sites rank faster in search, reducing paid traffic dependency and cutting long-term acquisition costs.',
+          title: "Two or more languages",
+          description: "The same structure in each language, with the right version shown in search.",
         },
       ],
     },
@@ -506,7 +490,7 @@ const info = {
       duration: '2021 – Present',
       image: 'freelance.webp',
       descriptions: [
-        'Delivered full-stack web solutions for clients including Coca-Cola Lithuania, NordiccSoftware, and several smaller businesses.',
+        'Delivered full-stack web solutions for clients including Coca-Cola Lithuania, Nordics Software, and several smaller businesses.',
         'Developed and maintained web applications, company websites, and internal systems using Java, C#, Go, and React.',
         'Built an HR system to streamline employee management processes.',
         'Developed a Coca-Cola lottery platform in Lithuania, ensuring scalability and reliability.',
