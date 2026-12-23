@@ -8,14 +8,14 @@
   --band: #eddcd2;        /* powder-petal */
   --surface: #fff1e6;     /* linen */
   --ink: #3f342b;         /* dark warm brown (for contrast) */
-  --muted: #7a7a66;       /* dry-sage, darkened for readable body text */
-  --faint: #a5a58d;       /* dry-sage */
-  --clay: #cb997e;        /* light-bronze (accent) */
-  --clay-hover: #b9846a;
+  --muted: #5c5c4a;       /* dark sage: 4.5:1 or better on every surface */
+  --faint: #64644f;       /* sage captions, same contrast rule */
+  --clay: #8f5237;        /* bronze accent, readable as text */
+  --clay-hover: #7a442c;
   --clay-dark: #ddbea9;   /* desert-sand */
-  --clay-ink: #3f342b;    /* fixed dark text for light accent buttons */
+  --clay-ink: #fff1e6;    /* light text on the dark accent */
   --hairline: rgba(63, 52, 43, 0.15);
-  --verified: #3a9d6a;
+  --verified: #226b46;
 
   font-family: "Hanken Grotesk", system-ui, sans-serif;
   font-synthesis: none;
