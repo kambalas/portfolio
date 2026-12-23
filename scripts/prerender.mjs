@@ -111,7 +111,7 @@ function homeHead() {
     title: site.title,
     description: site.description,
     canonical: `${SITE}/`,
-    image: absolute('cover.png'),
+    image: absolute('social-card.jpg'),
     type: 'profile',
     preloadImage: `/${main.photo}`,
     schema: {
