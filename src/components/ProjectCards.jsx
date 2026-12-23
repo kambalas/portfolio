@@ -14,7 +14,7 @@ function ProjectCards({ slugs, heading }) {
   return (
     <section className="border-t border-hairline py-14">
       <h2 className="font-serif text-[28px] sm:text-[32px] font-normal text-ink">{heading}</h2>
-      <ul className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <ul className={`mt-8 grid grid-cols-1 gap-8 ${projects.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
         {projects.map((project) => (
           <li key={project.slug}>
             <Link

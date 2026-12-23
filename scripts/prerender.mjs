@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
-const { render, routes, pageMeta, user_info: info } = await import(
+const { render, routes, pageMeta, services, user_info: info } = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 
@@ -139,6 +139,16 @@ function homeHead() {
   };
 }
 
+function breadcrumbs(name, url) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: info.main.name, item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name, item: url },
+    ],
+  };
+}
+
 function projectHead(project) {
   const url = `${SITE}/project/${project.slug}/`;
   return {
@@ -161,14 +171,44 @@ function projectHead(project) {
           author: { '@id': PERSON_ID },
           ...(project.link ? { sameAs: project.link } : {}),
         },
+        breadcrumbs(project.title, url),
+        personNode(),
+      ],
+    },
+  };
+}
+
+function serviceHead(service) {
+  const url = `${SITE}/services/${service.slug}/`;
+  const meta = pageMeta(`/services/${service.slug}/`);
+  return {
+    ...meta,
+    canonical: url,
+    image: absolute(service.image),
+    type: 'website',
+    preloadImage: `/${service.image}`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
         {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: info.main.name, item: `${SITE}/` },
-            { '@type': 'ListItem', position: 2, name: project.title, item: url },
-          ],
+          '@type': 'WebPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: meta.title,
+          dateModified: service.updated,
+          about: { '@id': `${url}#service` },
+          inLanguage: 'en',
         },
-        { ...personNode(), description: undefined },
+        {
+          '@type': 'Service',
+          '@id': `${url}#service`,
+          name: service.name,
+          description: service.intro,
+          url,
+          provider: { '@id': PERSON_ID },
+        },
+        breadcrumbs(service.title, url),
+        personNode(),
       ],
     },
   };
@@ -229,6 +269,9 @@ function llmsTxt() {
     '## Education',
     ...education.map((e) => `- ${e.degree}, ${e.school} (${e.duration})`),
     '',
+    '## Services',
+    ...services.map((s) => `- [${s.title}](${SITE}/services/${s.slug}/): ${s.intro}`),
+    '',
     '## Projects',
     ...projects.map((p) => `- [${p.title}](${SITE}/project/${p.slug}/): ${p.description}`),
     '',
@@ -258,6 +301,13 @@ Allow: /
 Sitemap: ${SITE}/sitemap.xml
 `;
 
+function headFor(route) {
+  const [, section, slug] = route.match(/^\/(project|services)\/([^/]+)\/$/) || [];
+  if (section === 'project') return projectHead(info.projects.find((p) => p.slug === slug));
+  if (section === 'services') return serviceHead(services.find((s) => s.slug === slug));
+  return homeHead();
+}
+
 async function main() {
   const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
   const seoBlock = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
@@ -265,9 +315,7 @@ async function main() {
   if (!template.includes('<div id="root"></div>')) throw new Error('index.html is missing <div id="root"></div>');
 
   for (const route of routes) {
-    const slug = route.match(/^\/project\/([^/]+)\/$/)?.[1];
-    const project = slug ? info.projects.find((p) => p.slug === slug) : null;
-    const head = project ? projectHead(project) : homeHead();
+    const head = headFor(route);
     const appHtml = render(route);
     if (!appHtml || appHtml.length < 500) throw new Error(`Prerender of ${route} produced almost no HTML`);
 

@@ -1,14 +1,24 @@
-import { Layers, Sparkles, AppWindow } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Layers, Sparkles, AppWindow, Box } from "lucide-react";
+import { trackNavClick } from "../../lib/analytics";
 
-// Three focused service themes. Titles, descriptions and tech pills are
-// unchanged data; restyled into the warm editorial card with a line-icon chip.
+// Service themes. A card with `page` links to its own service page.
 const services = [
   {
+    icon: Box,
+    title: "3D Product Configurators",
+    description:
+      "Three.js configurators that run in the browser. Buyers change size, colour and options, see the price and send a complete request, on your own website.",
+    stack: ["Three.js", "WebGL", "Blender", "TypeScript"],
+    page: { slug: "freelance-threejs-developer", label: "Three.js and 3D configurator work" },
+  },
+  {
     icon: Layers,
-    title: "AI Agents",
+    title: "AI Agents and Chatbots",
     description:
       "Autonomous agents that reason over multiple steps, call your tools and APIs, and act on your own business data. RAG-grounded retrieval keeps answers accurate, with human handoff when a decision needs a person.",
     stack: ["Python", "FastAPI", "OpenAI", "pgvector", "Supabase"],
+    page: { slug: "freelance-ai-chatbot-developer", label: "AI chatbot work" },
   },
   {
     icon: Sparkles,
@@ -35,7 +45,7 @@ function Services() {
           How I can help.
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
@@ -75,6 +85,16 @@ function Services() {
                     </span>
                   ))}
                 </div>
+
+                {service.page && (
+                  <Link
+                    to={`/services/${service.page.slug}/`}
+                    onClick={() => trackNavClick(service.page.label, `/services/${service.page.slug}/`, false)}
+                    className="mt-6 inline-block text-[15px] font-semibold text-clay hover:text-ink transition-colors duration-200"
+                  >
+                    {service.page.label} →
+                  </Link>
+                )}
               </div>
             );
           })}

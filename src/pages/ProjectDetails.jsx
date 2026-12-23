@@ -1,10 +1,11 @@
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
 import NotFound from './404';
 import PageLayout from '../components/PageLayout';
 import ProjectCards from '../components/ProjectCards';
 import BookCallBand from '../components/BookCallBand';
 import user_info from '../data/user_info.js';
+import services from '../data/services.js';
 import { FiArrowLeft, FiCheck, FiExternalLink, FiGithub, FiSmartphone } from 'react-icons/fi';
 import { trackProjectLink, trackBackToProjects } from '../lib/analytics';
 import { useScrollDepth } from '../hooks/useScrollDepth';
@@ -90,6 +91,7 @@ function ProjectDetails() {
   if (!project) return <NotFound />;
 
   const technologies = project.technologies.split(',').map((t) => t.trim());
+  const service = services.find((item) => item.slug === project.service);
   const image = IMAGE_DIMENSIONS[project.image] || DEFAULT_DIMENSIONS;
 
   return (
@@ -113,6 +115,18 @@ function ProjectDetails() {
             <p className="mt-5 text-[17px] leading-[1.7] text-muted">
               {project.details || project.description}
             </p>
+            {service && (
+              <p className="mt-5 text-[16px] text-muted">
+                I take on work like this:{' '}
+                <Link
+                  to={`/services/${service.slug}/`}
+                  className="font-semibold text-clay underline underline-offset-4 hover:text-ink transition-colors duration-200"
+                >
+                  {service.title}
+                </Link>
+                .
+              </p>
+            )}
             {project.stats && <ProjectStats stats={project.stats} />}
           </div>
 

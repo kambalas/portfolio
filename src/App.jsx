@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Homepage from './pages/Homepage';
 import ProjectDetails from './pages/ProjectDetails';
+import ServicePage from './pages/ServicePage';
 import NotFound from './pages/404';
 import { useEffect, useState } from 'react';
 import { AppContext } from './context.js';
@@ -57,6 +58,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/project/:slug" element={<ProjectDetails />} />
+          <Route path="/services/:slug" element={<ServicePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

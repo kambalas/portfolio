@@ -1,4 +1,5 @@
 import user_info from '../data/user_info.js';
+import services from '../data/services.js';
 
 /**
  * Title and meta description of a route. Used by the prerender script for the
@@ -12,10 +13,9 @@ export function pageMeta(pathname) {
   if (path === '') {
     return { title: user_info.site.title, description: user_info.site.description };
   }
-  const slug = path.match(/^\/project\/([^/]+)$/)?.[1];
-  const project = user_info.projects.find((p) => p.slug === slug);
-  if (project) {
-    return { title: project.metaTitle, description: project.metaDescription };
-  }
+  const [, section, slug] = path.match(/^\/(project|services)\/([^/]+)$/) || [];
+  const pages = { project: user_info.projects, services };
+  const page = pages[section]?.find((p) => p.slug === slug);
+  if (page) return { title: page.metaTitle, description: page.metaDescription };
   return { title: `Page not found | ${user_info.main.name}`, description: '' };
 }
